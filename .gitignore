@@ -9,3 +9,4 @@ venv/
 *.xlsx
 *.xls
 !docs/**
+desktop.ini
