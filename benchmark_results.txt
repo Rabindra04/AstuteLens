@@ -1,0 +1,51 @@
+Model: gemma3:4b
+Questions: 71
+Correct answers: 62/71 (87%)
+Queries that ran without error: 71/71 (100%)
+Average time per question: 0.7s
+
+By category:
+  aggregate        11/14
+  auto-aggregate   4/4
+  auto-count       2/2
+  auto-distinct    1/1
+  auto-filter      2/2
+  auto-group       1/1
+  auto-top-n       2/2
+  count            4/5
+  derived          3/4
+  distinct         2/2
+  filter           15/15
+  follow-up        4/6
+  group            3/3
+  text             2/3
+  top-n            6/7
+
+Not correct:
+  - How many products are in the Electronics category?
+      model: SELECT COUNT(product_id) FROM amazon WHERE category LIKE 'Electronics%'
+      gold:  SELECT COUNT(*) FROM amazon WHERE category LIKE '%Electronics%'
+  - What is the total number of ratings across all products?
+      model: SELECT COUNT(rating) FROM amazon
+      gold:  SELECT SUM(rating_count) FROM amazon
+  - Now sort them by rating and show the top 5
+      model: SELECT product_name, rating FROM amazon WHERE discount_percentage > 70 ORDER BY rating ASC LIMIT 5
+      gold:  SELECT rating FROM amazon WHERE discount_percentage > 70 ORDER BY rating DESC LIMIT 5
+  - How many different lead studios are there?
+      model: SELECT DISTINCT leadstudio FROM movie_db
+      gold:  SELECT COUNT(DISTINCT leadstudio) FROM movie_db
+  - What is the highest worldwide gross?
+      model: SELECT worldgross FROM movie_db LIMIT 1
+      gold:  SELECT MAX(worldgross) FROM movie_db
+  - What is the lowest budget?
+      model: SELECT budget FROM movie_db LIMIT 1
+      gold:  SELECT MIN(budget) FROM movie_db
+  - What are the 5 highest audience scores?
+      model: SELECT movie, rottentomatoes FROM movie_db ORDER BY audiencescore DESC LIMIT 5
+      gold:  SELECT audiencescore FROM movie_db ORDER BY audiencescore DESC LIMIT 5
+  - What is the average of worldwide gross minus budget?
+      model: SELECT SUM(worldgross - budget) / COUNT(*) FROM movie_db
+      gold:  SELECT AVG(worldgross - budget) FROM movie_db
+  - Now sort them by worldwide gross and show the top 3
+      model: SELECT movie FROM movie_db WHERE year = 2012 ORDER BY worldgross DESC LIMIT 3
+      gold:  SELECT worldgross FROM movie_db WHERE year = 2012 ORDER BY worldgross DESC LIMIT 3
