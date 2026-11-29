@@ -65,10 +65,10 @@ insights.py       explanations
 llm.py            talks to Ollama
 logo.py, ui.py    logo and small UI helpers
 ```
+## Accuracy
+
+I wrote a benchmark (`benchmark.py`) with 71 questions on two datasets, each checked against a known-correct SQL query. With `gemma3:4b`, 62 of 71 answers (87%) gave the correct result, and every query ran without error. The misses are mostly questions like "highest value" or "how many differen", where the model picks the wrong SQL pattern.
+
 ---
 
 Built by Rabindra Mohan Sahoo · [GitHub](https://github.com/Rabindra04)
-
-## Accuracy
-
-I wrote a benchmark (`benchmark.py`) with 71 questions on two datasets, each checked against a known-correct SQL query. With `gemma3:4b`, 62 of 71 answers (87%) gave the correct result, and every query ran without error. The misses are mostly questions like "highest value" or "how many different…", where the model picks the wrong SQL pattern.
